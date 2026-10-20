@@ -1,47 +1,415 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Jennings Consulting | Patient Tech Help for Seniors</title>
-  <meta name="description" content="Patient, in-person tech help for seniors in the Mid-Ohio Valley: scam awareness, device help, and smart home setup." />
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Jennings Consulting | Patient Technology Help</title>
+<meta name="description" content="Patient, in-person tech help for seniors in the Mid-Ohio Valley: scam awareness, device help, and smart home setup." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Libre+Franklin:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f4f1ea;
+  --paper-2:#fbfaf7;
+  --white:#ffffff;
+  --ink:#1d2025;
+  --graphite:#2a2e35;
+  --muted:#686d75;
+  --soft:#8a8f97;
+  --line:#ddd8cf;
+  --line-dark:#cbc4b8;
+  --violet:#6f51a8;
+  --violet-2:#8a6bc0;
+  --violet-soft:#ede6f7;
+  --violet-wash:#f6f1fb;
+  --dark:#202229;
+  --dark-2:#2b2e36;
+  --dark-text:#f7f4fb;
+  --dark-muted:#cbc6d4;
+  --shadow-sm:0 8px 30px rgba(39,36,31,.06);
+  --shadow-md:0 20px 60px rgba(39,36,31,.10);
+  --serif:'Instrument Serif',Georgia,serif;
+  --sans:'Libre Franklin',system-ui,sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,monospace;
+  --max:1180px;
+  --gutter:clamp(18px,3vw,36px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--sans);
+  color:var(--ink);
+  background:
+    radial-gradient(circle at 88% 4%, rgba(111,81,168,.07), transparent 23%),
+    linear-gradient(180deg,#f8f6f1 0%,var(--paper) 100%);
+  line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:inherit;text-decoration:none}
+button{font:inherit}
+.wrap{width:min(calc(100% - 2*var(--gutter)),var(--max));margin:auto}
+.skip{position:fixed;top:-80px;left:16px;z-index:999;background:var(--dark);color:#fff;padding:10px 14px;border-radius:8px}
+.skip:focus{top:16px}
 
-  <!-- Apply the saved reading mode before the page paints, so there's no flash. -->
-  <script>
-    (function () {
-      var mode = null;
-      try { mode = localStorage.getItem('jc-contrast'); } catch (e) {}
-      if (mode === null && window.matchMedia && window.matchMedia('(prefers-contrast: more)').matches) mode = 'high';
-      if (mode === 'high') document.documentElement.setAttribute('data-contrast', 'high');
-    })();
-  </script>
+/* HEADER */
+.site-header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(248,246,241,.88);
+  backdrop-filter:blur(14px);
+  border-bottom:1px solid rgba(203,196,184,.75);
+}
+.header-row{
+  min-height:82px;
+  display:flex;align-items:center;justify-content:space-between;
+  gap:18px;
+}
+.logo{
+  font-family:var(--serif);
+  font-size:1.75rem;
+  color:var(--ink);
+  letter-spacing:-.01em;
+}
+.logo span{color:var(--violet)}
+.header-actions{display:flex;align-items:center;gap:10px}
+.phone{
+  font-size:.92rem;font-weight:600;color:var(--graphite);
+  padding:10px 12px;border-radius:10px;
+}
+.phone:hover{background:rgba(111,81,168,.06)}
+.read-toggle{
+  min-height:44px;padding:0 15px;border-radius:999px;
+  border:1px solid var(--line-dark);
+  color:var(--graphite);
+  background:rgba(255,255,255,.72);
+  font-weight:600;font-size:.84rem;
+}
 
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Libre+Franklin:wght@400;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="site.css" />
+/* HERO */
+.hero{padding:38px 0 28px}
+.hero-shell{
+  position:relative;overflow:hidden;
+  display:grid;grid-template-columns:1.1fr .9fr;
+  min-height:620px;
+  background:var(--paper-2);
+  border:1px solid var(--line);
+  border-radius:30px;
+  box-shadow:var(--shadow-md);
+}
+.hero-copy{
+  padding:clamp(54px,7vw,92px) clamp(34px,6vw,78px);
+  display:flex;flex-direction:column;justify-content:center;
+}
+.kicker{
+  width:fit-content;
+  display:inline-flex;align-items:center;gap:8px;
+  font:600 .72rem var(--mono);
+  text-transform:uppercase;letter-spacing:.13em;
+  color:var(--violet);
+  margin-bottom:22px;
+}
+.kicker:before{
+  content:"";width:7px;height:7px;border-radius:50%;
+  background:var(--violet);
+}
+h1,h2{font-family:var(--serif);font-weight:400;letter-spacing:-.025em}
+h1{
+  font-size:clamp(3.2rem,6.4vw,5.6rem);
+  line-height:.98;
+  max-width:11ch;
+}
+.hero-copy .lede{
+  margin-top:26px;
+  max-width:52ch;
+  color:var(--graphite);
+  font-size:clamp(1.03rem,1.5vw,1.17rem);
+}
+.hero-copy .lede-family{
+  margin-top:14px;
+  max-width:50ch;
+  color:var(--muted);
+}
+.btn-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.btn{
+  min-height:52px;
+  display:inline-flex;align-items:center;justify-content:center;
+  padding:0 22px;
+  border-radius:12px;
+  font-weight:600;
+  transition:.18s ease;
+}
+.btn:hover{transform:translateY(-2px)}
+.btn-primary{
+  background:var(--ink);
+  color:#fff;
+  box-shadow:0 12px 28px rgba(29,32,37,.12);
+}
+.btn-primary:hover{background:#101215}
+.btn-secondary{
+  border:1px solid var(--line-dark);
+  background:#fff;
+  color:var(--graphite);
+}
+.btn-secondary:hover{border-color:var(--violet)}
+.hero-art{
+  position:relative;
+  background:
+    linear-gradient(145deg,rgba(111,81,168,.95),rgba(79,61,112,.96)),
+    var(--violet);
+  min-height:100%;
+}
+.hero-art:before{
+  content:"";
+  position:absolute;inset:0;
+  background:
+    radial-gradient(circle at 28% 25%,rgba(255,255,255,.17),transparent 18%),
+    radial-gradient(circle at 75% 72%,rgba(255,255,255,.10),transparent 21%),
+    linear-gradient(130deg,transparent 0 48%,rgba(255,255,255,.08) 48% 49%,transparent 49% 100%);
+}
+.orbit{
+  position:absolute;inset:14%;
+  border:1px solid rgba(255,255,255,.22);
+  border-radius:50%;
+}
+.orbit:before,.orbit:after{
+  content:"";position:absolute;border-radius:50%;
+  background:#fff;box-shadow:0 0 0 8px rgba(255,255,255,.06);
+}
+.orbit:before{width:11px;height:11px;left:10%;top:18%}
+.orbit:after{width:9px;height:9px;right:18%;bottom:16%}
+.device{
+  position:absolute;
+  background:rgba(255,255,255,.93);
+  border:1px solid rgba(255,255,255,.45);
+  box-shadow:0 22px 60px rgba(25,16,38,.22);
+}
+.device.phone{
+  width:155px;height:300px;border-radius:30px;
+  right:15%;top:17%;
+}
+.device.tablet{
+  width:280px;height:185px;border-radius:24px;
+  left:9%;bottom:14%;
+  transform:rotate(-5deg);
+}
+.device:before{
+  content:"";position:absolute;inset:14px;border-radius:18px;
+  background:
+    linear-gradient(180deg,#f4f1f8,#ffffff);
+  border:1px solid #e6dfee;
+}
+.hero-note{
+  position:absolute;
+  left:10%;top:17%;
+  max-width:240px;
+  color:#fff;
+  font-family:var(--serif);
+  font-size:1.8rem;
+  line-height:1.08;
+  letter-spacing:-.02em;
+}
+
+/* TRUST BAND */
+.trust-band{
+  padding:20px 0 0;
+}
+.trust-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:12px;
+}
+.trust-item{
+  padding:16px 18px;
+  border-top:1px solid var(--line-dark);
+}
+.trust-item strong{
+  display:block;
+  font-size:.92rem;
+  color:var(--ink);
+}
+.trust-item span{
+  display:block;
+  margin-top:3px;
+  font-size:.84rem;
+  color:var(--muted);
+}
+
+/* SECTION */
+section{padding:88px 0}
+.section-head{
+  max-width:760px;
+  margin-bottom:34px;
+}
+.section-head h2{
+  font-size:clamp(2.5rem,4.8vw,3.8rem);
+  line-height:1.02;
+}
+.section-head p{
+  color:var(--muted);
+  margin-top:14px;
+  max-width:60ch;
+}
+.service-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:16px;
+}
+.card{
+  background:rgba(255,255,255,.78);
+  border:1px solid var(--line);
+  border-radius:22px;
+  padding:30px;
+  box-shadow:var(--shadow-sm);
+  transition:.18s ease;
+}
+.card:hover{transform:translateY(-3px);box-shadow:var(--shadow-md)}
+.card-index{
+  font:600 .72rem var(--mono);
+  color:var(--violet);
+  letter-spacing:.12em;
+  margin-bottom:22px;
+}
+.card h3{
+  font-size:1.18rem;
+  margin-bottom:9px;
+}
+.card p{color:var(--muted)}
+
+/* DARK SECTION */
+.dark-section{
+  background:var(--dark);
+  color:var(--dark-text);
+  border-radius:28px;
+  margin:20px var(--gutter);
+  padding:0;
+  overflow:hidden;
+  box-shadow:0 24px 70px rgba(25,25,28,.18);
+}
+.dark-grid{
+  display:grid;grid-template-columns:.9fr 1.1fr;
+}
+.dark-copy{
+  padding:clamp(48px,6vw,76px);
+}
+.dark-copy h2{
+  color:#fff;
+  font-size:clamp(2.4rem,4vw,3.4rem);
+  line-height:1.02;
+  margin-bottom:18px;
+}
+.dark-copy p{color:var(--dark-muted);max-width:50ch}
+.dark-steps{
+  background:var(--dark-2);
+  padding:clamp(36px,5vw,62px);
+}
+.step{
+  display:grid;grid-template-columns:42px 1fr;gap:16px;
+  padding:18px 0;border-bottom:1px solid rgba(255,255,255,.09)
+}
+.step:last-child{border-bottom:0}
+.step-num{
+  width:34px;height:34px;border-radius:50%;
+  display:grid;place-items:center;
+  border:1px solid rgba(255,255,255,.18);
+  color:var(--violet-soft);
+  font:600 .75rem var(--mono);
+}
+.step h3{color:#fff;font-size:1.04rem;margin-bottom:4px}
+.step p{color:var(--dark-muted);font-size:.94rem}
+
+/* SPLIT */
+.split{
+  display:grid;grid-template-columns:1fr 1fr;gap:18px;
+}
+.split .card{padding:36px}
+.split h2{
+  font-size:clamp(2rem,3.8vw,2.8rem);
+  margin-bottom:18px;
+}
+.split ul{list-style:none;display:grid;gap:12px}
+.split li{
+  position:relative;padding-left:27px;color:var(--muted)
+}
+.split li:before{
+  content:"";position:absolute;left:2px;top:.7em;
+  width:8px;height:8px;border-radius:50%;
+  background:var(--violet);
+}
+
+/* CONTACT */
+.contact-shell{
+  background:var(--violet-wash);
+  border:1px solid #ddd2eb;
+  border-radius:28px;
+  padding:clamp(42px,6vw,68px);
+  text-align:center;
+}
+.contact-shell h2{
+  font-size:clamp(2.5rem,5vw,3.7rem);
+}
+.contact-shell p{
+  margin:14px auto 0;
+  max-width:55ch;
+  color:var(--muted);
+}
+.contact-shell .btn-row{justify-content:center}
+
+footer{
+  margin-top:30px;
+  padding:28px 0 42px;
+  border-top:1px solid var(--line);
+  color:var(--soft);
+  font-size:.86rem;
+}
+.footer-row{
+  display:flex;justify-content:space-between;gap:20px;align-items:center;
+}
+.footer-logo{font-family:var(--serif);font-size:1.35rem;color:var(--ink)}
+.footer-logo span{color:var(--violet)}
+
+@media(max-width:950px){
+  .hero-shell{grid-template-columns:1fr}
+  .hero-art{min-height:390px}
+  .trust-grid,.service-grid{grid-template-columns:repeat(2,1fr)}
+  .dark-grid{grid-template-columns:1fr}
+}
+@media(max-width:680px){
+  .header-row{min-height:70px}
+  .phone{display:none}
+  .read-toggle{font-size:.78rem;padding:0 11px}
+  .logo{font-size:1.45rem}
+  .hero{padding-top:20px}
+  .hero-copy{padding:48px 24px}
+  .hero-art{min-height:320px}
+  .hero-note{font-size:1.5rem;max-width:190px}
+  .device.phone{width:115px;height:225px;right:10%}
+  .device.tablet{width:205px;height:140px}
+  .trust-grid,.service-grid,.split{grid-template-columns:1fr}
+  section{padding:62px 0}
+  .dark-section{margin-inline:10px}
+  .dark-copy,.dark-steps{padding:36px 24px}
+  .btn-row{flex-direction:column}
+  .btn{width:100%}
+  .footer-row{flex-direction:column;align-items:flex-start}
+}
+</style>
 </head>
 <body>
-  <a class="skip" href="#main">Skip to main content</a>
+<a class="skip" href="#main">Skip to main content</a>
 
-  <header class="site-header">
-    <div class="wrap header-row">
-      <a href="index.html" class="logo">Jennings<span> Consulting.</span></a>
-      <div class="header-actions">
-        <a class="phone" href="tel:3046998806">Call (304) 699-8806</a>
-        <button type="button" class="contrast-toggle" id="contrastToggle" aria-pressed="false">
-          <span class="icon" aria-hidden="true"></span>
-          Easier to read: <span class="state" id="contrastState">Off</span>
-        </button>
-      </div>
+<header class="site-header">
+  <div class="wrap header-row">
+    <a href="#" class="logo">Jennings<span> Consulting.</span></a>
+    <div class="header-actions">
+      <a class="phone" href="scam-safety.html">Scam Safety</a>
+      <a class="phone" href="tel:3046998806">Call (304) 699-8806</a>
+      <button class="read-toggle" type="button">Easier to read</button>
     </div>
-  </header>
+  </div>
+</header>
 
-  <main id="main">
-    <!-- HERO -->
-    <div class="hero">
-      <div class="wrap">
-        <p class="kicker">Mid-Ohio Valley &middot; In-person help</p>
+<main id="main">
+  <section class="hero" style="padding-bottom:28px">
+    <div class="wrap hero-shell">
+      <div class="hero-copy">
+        <p class="kicker">Mid-Ohio Valley · In-person help</p>
         <h1>Patient tech help, right at your kitchen table.</h1>
         <p class="lede">Unhurried tech help for seniors. I'll help you spot scams, get comfortable with your phone and computer, and set up smart home devices that make everyday life easier.</p>
         <p class="lede-family">Helping a parent from a distance? I'll set things up and walk them through it, as many times as it takes.</p>
@@ -50,115 +418,116 @@
           <a class="btn btn-secondary" href="#contact">Book a free home walkthrough</a>
         </div>
       </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="hero-note">Technology should feel useful, not intimidating.</div>
+        <div class="orbit"></div>
+        <div class="device phone"></div>
+        <div class="device tablet"></div>
+      </div>
     </div>
 
-    <!-- WHAT I HELP WITH -->
-    <section id="services">
-      <div class="wrap">
-        <h2>What I help with</h2>
-        <div class="cards">
-          <div class="card">
-            <h3>Scam awareness</h3>
-            <p>I spent years as a banker watching good people lose savings to phone and computer scams. I'll check your devices, tighten up your account settings, and teach you the warning signs. Knowing what to look for is the first line of defense.</p>
-          </div>
-          <div class="card">
-            <h3>Device help</h3>
-            <p>Phones, tablets, computers, and TVs. Set up the way you want, explained as many times as you need, at your kitchen table.</p>
-          </div>
-          <div class="card">
-            <h3>Smart home setup</h3>
-            <p>Voice assistants, smart lighting, plugs, and sensors, set up and explained so they actually get used. No cameras unless you want them.</p>
-          </div>
+    <div class="wrap trust-band">
+      <div class="trust-grid">
+        <div class="trust-item"><strong>Local</strong><span>Mid-Ohio Valley</span></div>
+        <div class="trust-item"><strong>In person</strong><span>Help where you use it</span></div>
+        <div class="trust-item"><strong>Plain language</strong><span>No technical runaround</span></div>
+        <div class="trust-item"><strong>Independent</strong><span>No long-term contract required</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">What I help with</p>
+        <h2>Useful help with the technology already in your life.</h2>
+      </div>
+
+      <div class="service-grid">
+        <article class="card">
+          <div class="card-index">01</div>
+          <h3>Scam awareness</h3>
+          <p>I spent years as a banker watching good people lose savings to phone and computer scams. I'll check your devices, tighten up your account settings, and teach you the warning signs.</p>
+        </article>
+        <article class="card">
+          <div class="card-index">02</div>
+          <h3>Device help</h3>
+          <p>Phones, tablets, computers, and TVs. Set up the way you want, explained as many times as you need, at your kitchen table.</p>
+        </article>
+        <article class="card">
+          <div class="card-index">03</div>
+          <h3>Smart home setup</h3>
+          <p>Voice assistants, smart lighting, plugs, and sensors, set up and explained so they actually get used.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="dark-section" id="how">
+    <div class="dark-grid">
+      <div class="dark-copy">
+        <p class="kicker" style="color:#cbb6ff">How it works</p>
+        <h2>Simple, clear, and built around the person using it.</h2>
+        <p>No complicated service tiers or corporate help desk. The goal is to understand the problem, make it easier, and leave things in better shape than they were.</p>
+      </div>
+      <div class="dark-steps">
+        <div class="step">
+          <div class="step-num">01</div>
+          <div><h3>Free walkthrough</h3><p>I visit, look around, and listen. About 30 to 45 minutes. No cost, no pressure.</p></div>
+        </div>
+        <div class="step">
+          <div class="step-num">02</div>
+          <div><h3>One flat price</h3><p>You get a written quote and an exact parts list. No hourly surprises.</p></div>
+        </div>
+        <div class="step">
+          <div class="step-num">03</div>
+          <div><h3>Install and test</h3><p>I set everything up and test it with you and your family before I leave.</p></div>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- HOW IT WORKS -->
-    <section id="how">
-      <div class="wrap">
-        <h2>How it works</h2>
-        <ol class="steps">
-          <li class="card">
-            <h3>Free walkthrough</h3>
-            <p>I visit, look around, and listen. About 30 to 45 minutes. No cost, no pressure.</p>
-          </li>
-          <li class="card">
-            <h3>One flat price</h3>
-            <p>You get a written quote and an exact parts list. No hourly surprises.</p>
-          </li>
-          <li class="card">
-            <h3>Install and test</h3>
-            <p>I set everything up and test it with you and your family before I leave.</p>
-          </li>
-        </ol>
+  <section id="who">
+    <div class="wrap split">
+      <div class="card">
+        <h2>For you</h2>
+        <ul>
+          <li>Someone patient who explains things plainly</li>
+          <li>No rushing, no tech talk, no judgment</li>
+          <li>You decide what goes in your home</li>
+        </ul>
       </div>
-    </section>
+      <div class="card">
+        <h2>For your family</h2>
+        <ul>
+          <li>One person who knows how their devices are set up</li>
+          <li>A local person you can call when something breaks</li>
+          <li>Privacy settings locked down and explained</li>
+        </ul>
+      </div>
+    </div>
+  </section>
 
-    <!-- FOR SENIORS / FOR FAMILIES -->
-    <section id="who">
-      <div class="wrap split">
-        <div class="card">
-          <h2>For you</h2>
-          <ul>
-            <li>Someone patient who explains things plainly</li>
-            <li>No rushing, no tech talk, no judgment</li>
-            <li>You decide what goes in your home</li>
-          </ul>
-        </div>
-        <div class="card">
-          <h2>For your family</h2>
-          <ul>
-            <li>One person who knows how their devices are set up</li>
-            <li>A local person you can call when something breaks</li>
-            <li>Privacy settings locked down and explained</li>
-          </ul>
+  <section id="contact">
+    <div class="wrap">
+      <div class="contact-shell">
+        <p class="kicker" style="margin-inline:auto">Get in touch</p>
+        <h2>Let's talk.</h2>
+        <p>Call or email to set up your free home walkthrough.</p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="tel:3046998806">Call (304) 699-8806</a>
+          <a class="btn btn-secondary" href="mailto:JenningsConsulting@protonmail.com">Email Troy</a>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
+</main>
 
-    <!-- CONTACT -->
-    <section id="contact" class="contact">
-      <div class="wrap">
-        <div class="card">
-          <h2>Let's talk</h2>
-          <p>Call or email to set up your free home walkthrough.</p>
-          <div class="btn-row">
-            <a class="btn btn-primary" href="tel:3046998806">Call (304) 699-8806</a>
-            <a class="btn btn-secondary" href="mailto:JenningsConsulting@protonmail.com">Email Troy</a>
-          </div>
-          <p class="area">Proudly serving the Mid-Ohio Valley.</p>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <div class="wrap">&copy; <span id="yr">2026</span> Jennings Consulting LLC &middot; Vienna, WV</div>
-  </footer>
-
-  <script>
-    (function () {
-      var root = document.documentElement;
-      var btn = document.getElementById('contrastToggle');
-      var state = document.getElementById('contrastState');
-
-      function sync() {
-        var on = root.getAttribute('data-contrast') === 'high';
-        btn.setAttribute('aria-pressed', on ? 'true' : 'false');
-        state.textContent = on ? 'On' : 'Off';
-      }
-
-      btn.addEventListener('click', function () {
-        var on = root.getAttribute('data-contrast') === 'high';
-        if (on) root.removeAttribute('data-contrast');
-        else root.setAttribute('data-contrast', 'high');
-        try { localStorage.setItem('jc-contrast', on ? 'normal' : 'high'); } catch (e) {}
-        sync();
-      });
-
-      sync();
-      document.getElementById('yr').textContent = new Date().getFullYear();
-    })();
-  </script>
+<footer>
+  <div class="wrap footer-row">
+    <div class="footer-logo">Jennings<span> Consulting.</span></div>
+    <div>© 2026 Jennings Consulting LLC · Vienna, WV</div>
+  </div>
+</footer>
 </body>
 </html>
