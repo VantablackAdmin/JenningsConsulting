@@ -64,6 +64,24 @@ body.reading-mode .band .sub{color:#fff}
 @media(max-width:860px){.grid{grid-template-columns:1fr}}
 @media(max-width:640px){nav a{display:none}section{padding:52px 0}.btn{width:100%}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* graphite */
+:root{--cream:#22252b;--cream-2:#2b2f37;--ink:#eef0f3;--muted:#b4bac4;--violet:#a78be0;--violet-dark:#8a6bc9;--violet-soft:#363143;--line:#454b56}
+h1,h2,.logo,.price,.steps .card::before{font-family:var(--sans)!important;font-weight:700;letter-spacing:-.02em}
+h1{font-size:clamp(2.2rem,4.6vw,3.4rem);max-width:18ch;line-height:1.12}
+h2{font-size:clamp(1.6rem,3vw,2.2rem);line-height:1.2}
+.logo{font-size:1.25rem}
+.price{font-size:2.4rem;color:var(--ink)}
+section{padding:56px 0;border-bottom-width:1px}
+header{border-bottom-width:1px}
+.card,table,.read-toggle,.btn{border-width:1px}
+.tag{color:#d9ccf5}
+.btn-primary,.btn-primary:hover{background:#6f51a8;border-color:#6f51a8;color:#fff}
+.band{background:#1a1c21}
+.band .kicker{color:var(--violet)}
+.band .sub{color:var(--muted)}
+.steps .card{color:var(--ink)}
+body.reading-mode .band .sub{color:var(--ink)}
 </style>
 </head>
 <body>
@@ -71,7 +89,7 @@ body.reading-mode .band .sub{color:#fff}
 
 <header>
   <div class="wrap header-row">
-    <a href="index.html" class="logo">Jennings<span> Consulting.</span></a>
+    <a href="index.html" class="logo">Jennings<span>Consulting.</span></a>
     <nav aria-label="Primary navigation">
       <a href="#services">Services</a>
       <a href="#how">How it works</a>
