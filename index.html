@@ -3,496 +3,157 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Jennings Consulting | AI Governance, Legal Risk & Local AI</title>
-<meta name="description" content="AI governance, legal and regulatory risk review, and private local AI for law firms and other confidentiality-heavy organizations. Based in the Mid-Ohio Valley, working remotely." />
+<title>Jennings Consulting | AI Governance</title>
+<meta name="description" content="AI governance for small businesses and law firms: AI inventory, risk assessment and usable policy. Based in the Mid-Ohio Valley." />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Libre+Franklin:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
 <style>
 :root{
-  --paper:#f4f1ea;
-  --paper-2:#fbfaf7;
-  --white:#ffffff;
-  --ink:#1d2025;
-  --graphite:#2a2e35;
-  --muted:#686d75;
-  --soft:#8a8f97;
-  --line:#ddd8cf;
-  --line-dark:#cbc4b8;
-  --violet:#6f51a8;
-  --violet-2:#8a6bc0;
-  --violet-soft:#ede6f7;
-  --violet-wash:#f6f1fb;
-  --dark:#202229;
-  --dark-2:#2b2e36;
-  --dark-text:#f7f4fb;
-  --dark-muted:#cbc6d4;
-  --shadow-sm:0 8px 30px rgba(39,36,31,.06);
-  --shadow-md:0 20px 60px rgba(39,36,31,.10);
+  --cream:#f4f1ea; --cream-2:#fbfaf7; --ink:#1d2025; --muted:#565b64;
+  --violet:#6f51a8; --violet-dark:#4f3d70; --violet-soft:#ede6f7; --line:#1d2025;
   --serif:'Instrument Serif',Georgia,serif;
   --sans:'Libre Franklin',system-ui,sans-serif;
-  --mono:'JetBrains Mono',ui-monospace,monospace;
-  --max:1180px;
-  --gutter:clamp(18px,3vw,36px);
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:96px}
-body{
-  font-family:var(--sans);
-  color:var(--ink);
-  background:
-    radial-gradient(circle at 88% 4%, rgba(111,81,168,.07), transparent 23%),
-    linear-gradient(180deg,#f8f6f1 0%,var(--paper) 100%);
-  line-height:1.65;
-  -webkit-font-smoothing:antialiased;
-}
-a{color:inherit;text-decoration:none}
-button{font:inherit}
-.wrap{width:min(calc(100% - 2*var(--gutter)),var(--max));margin:auto}
-.skip{position:fixed;top:-80px;left:16px;z-index:999;background:var(--dark);color:#fff;padding:10px 14px;border-radius:8px}
-.skip:focus{top:16px}
-
-/* HEADER */
-.site-header{
-  position:sticky;top:0;z-index:50;
-  background:rgba(248,246,241,.91);
-  backdrop-filter:blur(14px);
-  border-bottom:1px solid rgba(203,196,184,.75);
-}
-.header-row{
-  min-height:82px;
-  display:flex;align-items:center;justify-content:space-between;
-  gap:18px;
-}
-.logo{
-  font-family:var(--serif);
-  font-size:1.75rem;
-  color:var(--ink);
-  letter-spacing:-.01em;
-  white-space:nowrap;
-}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--cream);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--violet);outline-offset:3px}
+.wrap{width:min(100% - 40px,1100px);margin-inline:auto}
+.skip{position:absolute;left:-999px}
+.skip:focus{left:12px;top:12px;background:var(--ink);color:#fff;padding:8px 12px;z-index:9}
+header{border-bottom:2px solid var(--line)}
+.header-row{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.logo{font:1.7rem var(--serif);text-decoration:none}
 .logo span{color:var(--violet)}
-.header-actions{display:flex;align-items:center;gap:6px}
-.nav-link{
-  font-size:.88rem;font-weight:600;color:var(--graphite);
-  padding:10px 11px;border-radius:10px;
-}
-.nav-link:hover{background:rgba(111,81,168,.06);color:var(--violet)}
-.read-toggle{
-  min-height:42px;padding:0 14px;border-radius:999px;
-  border:1px solid var(--line-dark);
-  color:var(--graphite);
-  background:rgba(255,255,255,.76);
-  font-weight:600;font-size:.80rem;
-  cursor:pointer;
-}
-
-/* HERO */
-.hero{padding:38px 0 28px}
-.hero-shell{
-  position:relative;overflow:hidden;
-  display:grid;grid-template-columns:1.1fr .9fr;
-  min-height:620px;
-  background:var(--paper-2);
-  border:1px solid var(--line);
-  border-radius:30px;
-  box-shadow:var(--shadow-md);
-}
-.hero-copy{
-  padding:clamp(54px,7vw,92px) clamp(34px,6vw,78px);
-  display:flex;flex-direction:column;justify-content:center;
-}
-.kicker{
-  width:fit-content;
-  display:inline-flex;align-items:center;gap:8px;
-  font:600 .72rem var(--mono);
-  text-transform:uppercase;letter-spacing:.13em;
-  color:var(--violet);
-  margin-bottom:22px;
-}
-.kicker:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--violet)}
-h1,h2{font-family:var(--serif);font-weight:400;letter-spacing:-.025em}
-h1{
-  font-size:clamp(3.2rem,6.25vw,5.55rem);
-  line-height:.98;
-  max-width:11.5ch;
-}
-.hero-copy .lede{
-  margin-top:26px;
-  max-width:56ch;
-  color:var(--graphite);
-  font-size:clamp(1.03rem,1.5vw,1.17rem);
-}
-.hero-copy .lede-family{
-  margin-top:14px;
-  max-width:55ch;
-  color:var(--muted);
-}
-.btn-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
-.btn{
-  min-height:52px;
-  display:inline-flex;align-items:center;justify-content:center;
-  padding:0 22px;
-  border-radius:12px;
-  font-weight:600;
-  transition:.18s ease;
-}
-.btn:hover{transform:translateY(-2px)}
-.btn-primary{background:var(--ink);color:#fff;box-shadow:0 12px 28px rgba(29,32,37,.12)}
-.btn-primary:hover{background:#101215}
-.btn-secondary{border:1px solid var(--line-dark);background:#fff;color:var(--graphite)}
-.btn-secondary:hover{border-color:var(--violet)}
-.hero-art{
-  position:relative;
-  background:linear-gradient(145deg,rgba(111,81,168,.95),rgba(79,61,112,.96)),var(--violet);
-  min-height:100%;
-}
-.hero-art:before{
-  content:"";position:absolute;inset:0;
-  background:
-    radial-gradient(circle at 28% 25%,rgba(255,255,255,.17),transparent 18%),
-    radial-gradient(circle at 75% 72%,rgba(255,255,255,.10),transparent 21%),
-    linear-gradient(130deg,transparent 0 48%,rgba(255,255,255,.08) 48% 49%,transparent 49% 100%);
-}
-.orbit{position:absolute;inset:14%;border:1px solid rgba(255,255,255,.22);border-radius:50%}
-.orbit:before,.orbit:after{content:"";position:absolute;border-radius:50%;background:#fff;box-shadow:0 0 0 8px rgba(255,255,255,.06)}
-.orbit:before{width:11px;height:11px;left:10%;top:18%}
-.orbit:after{width:9px;height:9px;right:18%;bottom:16%}
-.device{position:absolute;background:rgba(255,255,255,.93);border:1px solid rgba(255,255,255,.45);box-shadow:0 22px 60px rgba(25,16,38,.22)}
-.device.phone{width:155px;height:300px;border-radius:30px;right:15%;top:17%}
-.device.tablet{width:280px;height:185px;border-radius:24px;left:9%;bottom:14%;transform:rotate(-5deg)}
-.device:before{content:"";position:absolute;inset:14px;border-radius:18px;background:linear-gradient(180deg,#f4f1f8,#ffffff);border:1px solid #e6dfee}
-.hero-note{position:absolute;left:10%;top:17%;max-width:250px;color:#fff;font-family:var(--serif);font-size:1.8rem;line-height:1.08;letter-spacing:-.02em}
-
-/* TRUST BAND */
-.trust-band{padding:20px 0 0}
-.trust-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-.trust-item{padding:16px 18px;border-top:1px solid var(--line-dark)}
-.trust-item strong{display:block;font-size:.92rem;color:var(--ink)}
-.trust-item span{display:block;margin-top:3px;font-size:.84rem;color:var(--muted)}
-
-/* SECTION */
-section{padding:88px 0}
-.section-head{max-width:780px;margin-bottom:34px}
-.section-head h2{font-size:clamp(2.5rem,4.8vw,3.8rem);line-height:1.02}
-.section-head p{color:var(--muted);margin-top:14px;max-width:64ch}
-.service-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.card{
-  background:rgba(255,255,255,.80);
-  border:1px solid var(--line);
-  border-radius:22px;
-  padding:30px;
-  box-shadow:var(--shadow-sm);
-  transition:.18s ease;
-}
-.card:hover{transform:translateY(-3px);box-shadow:var(--shadow-md)}
-.card-index{font:600 .72rem var(--mono);color:var(--violet);letter-spacing:.12em;margin-bottom:22px}
-.card h3{font-size:1.18rem;margin-bottom:9px}
+nav{display:flex;align-items:center;gap:22px;font-weight:600;font-size:.9rem}
+nav a{text-decoration:none}
+nav a:hover{color:var(--violet)}
+.read-toggle{font:600 .8rem var(--sans);min-height:44px;padding:0 14px;background:var(--cream-2);color:var(--ink);border:2px solid var(--line);border-radius:6px;cursor:pointer}
+h1,h2{font-family:var(--serif);font-weight:400;line-height:1.05}
+h1{font-size:clamp(2.8rem,7vw,5rem);max-width:13ch}
+h2{font-size:clamp(2.1rem,4.5vw,3.2rem);margin-bottom:14px}
+h3{font-size:1.15rem;margin-bottom:8px}
+section{padding:72px 0;border-bottom:2px solid var(--line)}
+.kicker{font-weight:700;font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;color:var(--violet);margin-bottom:14px}
+.lede{font-size:1.15rem;max-width:58ch;margin-top:22px}
+.sub{color:var(--muted);max-width:62ch}
+.btn-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 22px;border:2px solid var(--line);border-radius:6px;font-weight:700;text-decoration:none;background:var(--cream-2)}
+.btn:hover{background:var(--violet-soft)}
+.btn-primary{background:var(--violet);border-color:var(--violet);color:#fff}
+.btn-primary:hover{background:var(--violet-dark);border-color:var(--violet-dark)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:32px}
+.card{background:var(--cream-2);border:2px solid var(--line);border-radius:8px;padding:24px;display:flex;flex-direction:column}
 .card p{color:var(--muted)}
-.card-link{display:inline-block;margin-top:18px;color:var(--violet);font-size:.88rem;font-weight:700}
-.card-link:hover{text-decoration:underline;text-underline-offset:4px}
-
-/* DARK SECTION */
-.dark-section{
-  background:var(--dark);
-  color:var(--dark-text);
-  border-radius:28px;
-  margin:20px var(--gutter);
-  padding:0;
-  overflow:hidden;
-  box-shadow:0 24px 70px rgba(25,25,28,.18);
-}
-.dark-grid{display:grid;grid-template-columns:.9fr 1.1fr}
-.dark-copy{padding:clamp(48px,6vw,76px)}
-.dark-copy h2{color:#fff;font-size:clamp(2.4rem,4vw,3.4rem);line-height:1.02;margin-bottom:18px}
-.dark-copy p{color:var(--dark-muted);max-width:50ch}
-.dark-steps{background:var(--dark-2);padding:clamp(36px,5vw,62px)}
-.step{display:grid;grid-template-columns:42px 1fr;gap:16px;padding:18px 0;border-bottom:1px solid rgba(255,255,255,.09)}
-.step:last-child{border-bottom:0}
-.step-num{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(255,255,255,.18);color:var(--violet-soft);font:600 .75rem var(--mono)}
-.step h3{color:#fff;font-size:1.04rem;margin-bottom:4px}
-.step p{color:var(--dark-muted);font-size:.94rem}
-
-/* FEATURE SPLIT */
-.split{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-.split .card{padding:36px}
-.split h2{font-size:clamp(2rem,3.8vw,2.8rem);margin-bottom:18px}
-.split ul{list-style:none;display:grid;gap:12px}
-.split li{position:relative;padding-left:27px;color:var(--muted)}
-.split li:before{content:"";position:absolute;left:2px;top:.7em;width:8px;height:8px;border-radius:50%;background:var(--violet)}
-
-/* BOUNDARY NOTE */
-.note{
-  margin-top:18px;
-  padding:18px 20px;
-  border-radius:16px;
-  background:var(--violet-wash);
-  border:1px solid #ddd2eb;
-  color:var(--muted);
-  font-size:.91rem;
-}
-.note strong{color:var(--ink)}
-
-/* CONTACT */
-.contact-shell{
-  background:var(--violet-wash);
-  border:1px solid #ddd2eb;
-  border-radius:28px;
-  padding:clamp(42px,6vw,68px);
-  text-align:center;
-}
-.contact-shell h2{font-size:clamp(2.5rem,5vw,3.7rem)}
-.contact-shell p{margin:14px auto 0;max-width:58ch;color:var(--muted)}
-.contact-shell .btn-row{justify-content:center}
-
-footer{margin-top:30px;padding:28px 0 42px;border-top:1px solid var(--line);color:var(--soft);font-size:.86rem}
-.footer-row{display:flex;justify-content:space-between;gap:20px;align-items:center}
-.footer-logo{font-family:var(--serif);font-size:1.35rem;color:var(--ink)}
-.footer-logo span{color:var(--violet)}
-
-/* READING MODE */
-body.reading-mode{font-size:1.12rem;background:#fffdf8}
-body.reading-mode .hero-art{display:none}
-body.reading-mode .hero-shell{grid-template-columns:1fr}
-body.reading-mode .hero-copy{max-width:900px}
-body.reading-mode .muted,body.reading-mode .card p,body.reading-mode .section-head p{color:#3f4349}
-body.reading-mode .card{background:#fff}
-
-@media(max-width:1040px){
-  .header-actions .nav-link:nth-child(2),.header-actions .nav-link:nth-child(3){display:none}
-}
-@media(max-width:950px){
-  .hero-shell{grid-template-columns:1fr}
-  .hero-art{min-height:390px}
-  .trust-grid,.service-grid{grid-template-columns:repeat(2,1fr)}
-  .dark-grid{grid-template-columns:1fr}
-}
-@media(max-width:680px){
-  .header-row{min-height:70px}
-  .header-actions .nav-link{display:none}
-  .read-toggle{font-size:.75rem;padding:0 10px}
-  .logo{font-size:1.45rem}
-  .hero{padding-top:20px}
-  .hero-copy{padding:48px 24px}
-  .hero-art{min-height:320px}
-  .hero-note{font-size:1.5rem;max-width:190px}
-  .device.phone{width:115px;height:225px;right:10%}
-  .device.tablet{width:205px;height:140px}
-  .trust-grid,.service-grid,.split{grid-template-columns:1fr}
-  section{padding:62px 0}
-  .dark-section{margin-inline:10px}
-  .dark-copy,.dark-steps{padding:36px 24px}
-  .btn-row{flex-direction:column}
-  .btn{width:100%}
-  .footer-row{flex-direction:column;align-items:flex-start}
-}
-@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+.tag{align-self:flex-start;background:var(--violet-soft);color:var(--violet-dark);font-weight:700;font-size:.75rem;padding:3px 9px;border-radius:4px;margin-bottom:16px}
+.band{background:var(--violet);color:#fff}
+.band .kicker{color:#e6dcf7}
+.band .sub{color:#f1ecfa}
+.steps{list-style:none;counter-reset:s}
+.steps .card{counter-increment:s;color:var(--ink)}
+.steps .card::before{content:counter(s);font:2.4rem var(--serif);color:var(--violet);line-height:1;margin-bottom:12px}
+.note{margin-top:20px;padding:16px 20px;background:var(--violet-soft);border-left:6px solid var(--violet)}
+footer{padding:28px 0 40px;font-size:.88rem;color:var(--muted)}
+.footer-row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+body.reading-mode{font-size:1.15rem}
+body.reading-mode .grid{grid-template-columns:1fr}
+body.reading-mode .sub,body.reading-mode .card p{color:var(--ink)}
+body.reading-mode .band .sub{color:#fff}
+@media(max-width:860px){.grid{grid-template-columns:1fr}}
+@media(max-width:640px){nav a{display:none}section{padding:52px 0}.btn{width:100%}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to main content</a>
 
-<header class="site-header">
+<header>
   <div class="wrap header-row">
     <a href="index.html" class="logo">Jennings<span> Consulting.</span></a>
-    <nav class="header-actions" aria-label="Primary navigation">
-      <a class="nav-link" href="#services">Services</a>
-      <a class="nav-link" href="#ai-governance">AI Governance</a>
-      <a class="nav-link" href="#legal">Legal</a>
-      <a class="nav-link" href="#local-ai">Local AI</a>
+    <nav aria-label="Primary navigation">
+      <a href="#services">Services</a>
+      <a href="#how">How it works</a>
+      <a href="#contact">Contact</a>
       <button class="read-toggle" id="readToggle" type="button" aria-pressed="false">Easier to read</button>
     </nav>
   </div>
 </header>
 
 <main id="main">
-  <section class="hero" style="padding-bottom:28px">
-    <div class="wrap hero-shell">
-      <div class="hero-copy">
-        <p class="kicker">AI governance · Legal risk · Local AI</p>
-        <h1>Use AI without losing control of your data.</h1>
-        <p class="lede">Your staff already use AI tools. JaySee helps law firms and other confidentiality-heavy organizations find out which ones, set rules around them, and run private AI on hardware you own when cloud tools are the wrong fit.</p>
-        <p class="lede-family">Built by a working network and systems administrator, so policy and implementation come from the same person.</p>
-        <div class="btn-row">
-          <a class="btn btn-primary" href="#contact">Talk about your AI use</a>
-          <a class="btn btn-secondary" href="#services">See services</a>
-        </div>
-      </div>
-      <div class="hero-art" aria-hidden="true">
-        <div class="hero-note">Clear AI rules. Private local AI.</div>
-        <div class="orbit"></div>
-        <div class="device phone"></div>
-        <div class="device tablet"></div>
-      </div>
-    </div>
-
-    <div class="wrap trust-band">
-      <div class="trust-grid">
-        <div class="trust-item"><strong>AI inventory</strong><span>Know what tools are in use</span></div>
-        <div class="trust-item"><strong>Written policy</strong><span>Rules staff can follow</span></div>
-        <div class="trust-item"><strong>Local models</strong><span>Run on your own hardware</span></div>
-        <div class="trust-item"><strong>Fixed scope</strong><span>No long-term contract required</span></div>
+  <section>
+    <div class="wrap">
+      <p class="kicker">AI governance for small businesses and law firms</p>
+      <h1>Use AI without losing control of your data.</h1>
+      <p class="lede">Your staff may already be using AI tools. JaySee finds out which ones, rates the risk, and writes rules your team can follow. Made for organizations with no IT staff to ask.</p>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="#contact">Talk about your AI use</a>
+        <a class="btn" href="#services">See what you get</a>
       </div>
     </div>
   </section>
 
   <section id="services">
     <div class="wrap">
-      <div class="section-head">
-        <p class="kicker">What JaySee does</p>
-        <h2>Three ways to get AI under control.</h2>
-        <p>Most small organizations have no AI policy, no list of the tools in use, and no plan for what happens when someone pastes client data into a chatbot. JaySee fixes that and can build the private alternative.</p>
-      </div>
-
-      <div class="service-grid">
-        <article class="card">
-          <div class="card-index">01</div>
-          <h3>AI Governance & Risk</h3>
-          <p>An inventory of the AI tools your staff use, a risk rating for each, and a written acceptable use policy. Mapped to the NIST AI Risk Management Framework so it holds up when a client or insurer asks.</p>
-          <a class="card-link" href="#ai-governance">See what is included →</a>
-        </article>
-        <article class="card" id="local-ai-card">
-          <div class="card-index">02</div>
-          <h3>Local AI Implementation</h3>
-          <p>Open-source language models running on your own hardware, connected to your documents with retrieval. Staff get a useful assistant and your files never leave the building.</p>
-          <a class="card-link" href="#local-ai">See how it works →</a>
-        </article>
-        <article class="card">
-          <div class="card-index">03</div>
-          <h3>Secure Foundation</h3>
-          <p>Network segmentation, access control, logging, and backups for the systems AI runs on. Done by a network and systems administrator who manages multi-site environments for a living.</p>
-        </article>
+      <p class="kicker">Services</p>
+      <h2>Start where you are.</h2>
+      <p class="sub">Price depends on your size and scope. It is agreed in writing before work begins.</p>
+      <div class="grid">
+        <article class="card"><span class="tag">JUST STARTING</span><h3>Starter plan</h3><p>A one page plan for very small shops: which tools are OK, what data stays out of them, and who decides.</p></article>
+        <article class="card"><span class="tag">ALREADY USING AI</span><h3>Full assessment</h3><p>An inventory of your AI tools, a risk rating for each, gaps ranked by priority and a 90-day plan. Mapped to the NIST AI Risk Management Framework.</p></article>
+        <article class="card"><span class="tag">ONGOING</span><h3>Governance retainer</h3><p>Your AI register and policy kept current, new tools reviewed, vendor terms rechecked and staff questions answered.</p></article>
       </div>
     </div>
   </section>
 
-  <section id="ai-governance">
+  <section>
     <div class="wrap">
-      <div class="section-head">
-        <p class="kicker">AI governance, risk & compliance</p>
-        <h2>Know what AI is in use, then set the rules.</h2>
-        <p>Governance for a small organization should be a few clear documents and a review habit, not a binder nobody opens. The work is scoped to your size and your data.</p>
+      <p class="kicker">What gets covered</p>
+      <h2>The questions a client or insurer may ask.</h2>
+      <div class="grid">
+        <article class="card"><span class="tag">INVENTORY</span><h3>What is in use?</h3><p>Approved and unapproved AI tools, who uses them and what they are used for.</p></article>
+        <article class="card"><span class="tag">DATA</span><h3>What goes into it?</h3><p>Client, employee, health and financial data, and which tools may receive it.</p></article>
+        <article class="card"><span class="tag">VENDORS</span><h3>What do the terms say?</h3><p>Data retention, training on your inputs, breach notice and how you get your data back.</p></article>
+        <article class="card"><span class="tag">POLICY</span><h3>What are the rules?</h3><p>An acceptable use policy that is short enough for staff to read.</p></article>
+        <article class="card"><span class="tag">DECISIONS</span><h3>Who approves?</h3><p>A named owner and a recorded decision for each tool: allowed, allowed with conditions or not allowed.</p></article>
+        <article class="card"><span class="tag">INCIDENTS</span><h3>What if it goes wrong?</h3><p>Who to tell, what to record and how the tool gets shut off.</p></article>
       </div>
-
-      <div class="service-grid">
-        <article class="card">
-          <div class="card-index">INVENTORY</div>
-          <h3>Find shadow AI</h3>
-          <p>Identify AI tools in use across staff, browsers, and SaaS apps, including ones nobody approved. Review DNS, proxy, and firewall logs where available, and interview the people doing the work.</p>
-        </article>
-        <article class="card">
-          <div class="card-index">POLICY</div>
-          <h3>Write usable rules</h3>
-          <p>An acceptable use policy that says what data can go into which tools, who approves new ones, and what to do when something goes wrong. Short enough that staff read it.</p>
-        </article>
-        <article class="card">
-          <div class="card-index">RISK</div>
-          <h3>Rate and review</h3>
-          <p>A risk register for each AI use case covering data exposure, vendor terms, accuracy, and legal obligations such as HIPAA for healthcare-adjacent work. Reviewed on a schedule you can keep.</p>
-        </article>
-      </div>
-
-      <div class="note"><strong>Scope:</strong> JaySee provides technical governance consulting and documentation. This is not legal advice, the practice of law, an audit, or a compliance certification. Your attorney or auditor makes those determinations.</div>
+      <p class="note">Law firms owe confidentiality duties, and ABA Formal Opinion 512 addresses how lawyers use generative AI. JaySee documents how your tools handle client information so your firm can make that call.</p>
     </div>
   </section>
 
-  <section id="legal">
+  <section class="band" id="how">
     <div class="wrap">
-      <div class="section-head">
-        <p class="kicker">AI and legal exposure</p>
-        <h2>The legal risk is usually in how AI gets used, not the tool itself.</h2>
-        <p>Confidential client data, vendor contract terms, and sector rules all apply to AI the same way they apply to any other system. JaySee helps you see where they apply and document how you handle them.</p>
-      </div>
-
-      <div class="service-grid">
-        <article class="card">
-          <div class="card-index">CONFIDENTIALITY</div>
-          <h3>Client data and privilege</h3>
-          <p>Law firms and other professional practices owe confidentiality duties. Guidance such as ABA Formal Opinion 512 on generative AI expects lawyers to understand how a tool handles client information before using it. Local AI keeps that data in-house.</p>
-        </article>
-        <article class="card">
-          <div class="card-index">CONTRACTS</div>
-          <h3>Vendor terms review</h3>
-          <p>Summarize what AI vendors say about data retention, training on your inputs, subprocessors, and breach notice, so the decision to approve a tool rests on the actual terms.</p>
-        </article>
-        <article class="card">
-          <div class="card-index">REGULATION</div>
-          <h3>Obligations that apply to you</h3>
-          <p>Map your data and use cases to rules such as HIPAA, state privacy laws, and client or insurer requirements, then document how each AI use case meets them. Your attorney decides what the law requires.</p>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section class="dark-section" id="how">
-    <div class="dark-grid">
-      <div class="dark-copy">
-        <p class="kicker" style="color:#cbb6ff">How an engagement works</p>
-        <h2>Assess first. Build only what you need.</h2>
-        <p>Many organizations only need the inventory and the policy. Local AI is worth building when the data is sensitive enough or the usage high enough to justify it.</p>
-      </div>
-      <div class="dark-steps">
-        <div class="step">
-          <div class="step-num">01</div>
-          <div><h3>Assess</h3><p>Inventory current AI use, classify your data, and list the obligations that apply to you. You get a plain-language findings summary.</p></div>
-        </div>
-        <div class="step">
-          <div class="step-num">02</div>
-          <div><h3>Decide</h3><p>Approve, restrict, or replace each tool. For anything that handles sensitive data, we decide whether a local deployment makes sense and what it would cost.</p></div>
-        </div>
-        <div class="step">
-          <div class="step-num">03</div>
-          <div><h3>Implement</h3><p>Deliver the policy and risk register, and build the local system if you chose one. Scope and price are agreed before the work begins.</p></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="local-ai">
-    <div class="wrap split">
-      <article class="card">
-        <p class="kicker">What local AI does well</p>
-        <h2>A private assistant that knows your documents.</h2>
-        <ul>
-          <li>Search and summarize your own policies, manuals, and records</li>
-          <li>Draft and rewrite text without sending it to a third party</li>
-          <li>Run on a server in your office or a machine you control</li>
-          <li>Built on open-source models with retrieval over your files, not custom training</li>
-        </ul>
-      </article>
-
-      <article class="card">
-        <p class="kicker">What to expect</p>
-        <h2>Honest limits.</h2>
-        <ul>
-          <li>Local models are smaller than the largest cloud models and will miss some tasks</li>
-          <li>Hardware has an upfront cost that cloud subscriptions avoid</li>
-          <li>Answers still need human review before anyone relies on them</li>
-          <li>If a cloud tool with proper contract terms fits better, I will say so</li>
-        </ul>
-      </article>
+      <p class="kicker">How it works</p>
+      <h2>Three steps.</h2>
+      <p class="sub">You see the scope before anything starts. A change to scope is written down and approved first.</p>
+      <ol class="grid steps">
+        <li class="card"><h3>Assess</h3><p>A conversation about how your team works, then an inventory of AI use and the data it touches.</p></li>
+        <li class="card"><h3>Decide</h3><p>You get ranked findings. For each tool you choose to allow it, limit it or stop using it.</p></li>
+        <li class="card"><h3>Keep current</h3><p>Tools and vendor terms change. The register and policy are reviewed on a schedule you can keep.</p></li>
+      </ol>
     </div>
   </section>
 
   <section id="contact">
     <div class="wrap">
-      <div class="contact-shell">
-        <p class="kicker" style="margin-inline:auto">Start with a conversation</p>
-        <h2>Tell me how your team uses AI today.</h2>
-        <p>Even if the answer is "we are not sure", that is a good place to start. A short call is enough to tell whether you need a policy, a local system, or neither.</p>
-        <div class="btn-row">
-          <a class="btn btn-primary" href="tel:3046998806">Call (304) 699-8806</a>
-          <a class="btn btn-secondary" href="mailto:JenningsConsulting@protonmail.com">Email Troy</a>
-        </div>
+      <p class="kicker">Start with a conversation</p>
+      <h2>Tell me how your team uses AI today.</h2>
+      <p class="sub">"We are not sure" is a fine answer. Based in the Mid-Ohio Valley, working in person and remotely.</p>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="tel:3046998806">Call (304) 699-8806</a>
+        <a class="btn" href="mailto:JenningsConsulting@protonmail.com">Send an email</a>
       </div>
+      <p class="note">JaySee provides technical governance consulting and documentation. This is not legal advice, an audit or a compliance certification. Your attorney or auditor makes those determinations.</p>
     </div>
   </section>
 </main>
 
 <footer>
   <div class="wrap footer-row">
-    <div class="footer-logo">Jennings<span> Consulting.</span></div>
-    <div>AI governance · Legal risk · Local AI · © 2026 Jennings Consulting LLC</div>
+    <span>Jennings Consulting LLC · Vienna, WV</span>
+    <span>AI governance · © 2026</span>
   </div>
 </footer>
 
