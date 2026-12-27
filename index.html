@@ -30,7 +30,6 @@ header{border-bottom:2px solid var(--line)}
 nav{display:flex;align-items:center;gap:22px;font-weight:600;font-size:.9rem}
 nav a{text-decoration:none}
 nav a:hover{color:var(--violet)}
-.read-toggle{font:600 .8rem var(--sans);min-height:44px;padding:0 14px;background:var(--cream-2);color:var(--ink);border:2px solid var(--line);border-radius:6px;cursor:pointer}
 h1,h2{font-family:var(--serif);font-weight:400;line-height:1.05}
 h1{font-size:clamp(2.8rem,7vw,5rem);max-width:13ch}
 h2{font-size:clamp(2.1rem,4.5vw,3.2rem);margin-bottom:14px}
@@ -57,10 +56,6 @@ section{padding:72px 0;border-bottom:2px solid var(--line)}
 .note{margin-top:20px;padding:16px 20px;background:var(--violet-soft);border-left:6px solid var(--violet)}
 footer{padding:28px 0 40px;font-size:.88rem;color:var(--muted)}
 .footer-row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
-body.reading-mode{font-size:1.15rem}
-body.reading-mode .grid{grid-template-columns:1fr}
-body.reading-mode .sub,body.reading-mode .card p{color:var(--ink)}
-body.reading-mode .band .sub{color:#fff}
 @media(max-width:860px){.grid{grid-template-columns:1fr}}
 @media(max-width:640px){nav a{display:none}section{padding:52px 0}.btn{width:100%}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -74,14 +69,23 @@ h2{font-size:clamp(1.6rem,3vw,2.2rem);line-height:1.2}
 .price{font-size:2.4rem;color:var(--ink)}
 section{padding:56px 0;border-bottom-width:1px}
 header{border-bottom-width:1px}
-.card,table,.read-toggle,.btn{border-width:1px}
+.card,table,.btn{border-width:1px}
 .tag{color:#d9ccf5}
 .btn-primary,.btn-primary:hover{background:#6f51a8;border-color:#6f51a8;color:#fff}
 .band{background:#1a1c21}
 .band .kicker{color:var(--violet)}
 .band .sub{color:var(--muted)}
 .steps .card{color:var(--ink)}
-body.reading-mode .band .sub{color:var(--ink)}
+/* motion */
+html{scroll-padding-top:72px}
+header{position:sticky;top:0;z-index:5;background:var(--cream)}
+nav a,.btn,.card{transition:color .2s,background-color .2s,border-color .2s}
+@media(prefers-reduced-motion:no-preference){
+  @view-transition{navigation:auto}
+  .reveal{opacity:0;transform:translateY(16px)}
+  .reveal.in{opacity:1;transform:none;transition:opacity .6s ease-out,transform .6s ease-out}
+}
+@media print{.reveal{opacity:1;transform:none}}
 </style>
 </head>
 <body>
@@ -95,7 +99,6 @@ body.reading-mode .band .sub{color:var(--ink)}
       <a href="#how">How it works</a>
       <a href="licensing.html">Licensing</a>
       <a href="#contact">Contact</a>
-      <button class="read-toggle" id="readToggle" type="button" aria-pressed="false">Easier to read</button>
     </nav>
   </div>
 </header>
@@ -103,7 +106,7 @@ body.reading-mode .band .sub{color:var(--ink)}
 <main id="main">
   <section>
     <div class="wrap">
-      <p class="kicker">AI governance for small businesses and law firms</p>
+      <p class="kicker">AI governance for all</p>
       <h1>Use AI without losing control of your data.</h1>
       <p class="lede">Your staff may already be using AI tools. I work with your business to set policy and use case so your data stays your data.</p>
       <div class="btn-row">
@@ -138,7 +141,7 @@ body.reading-mode .band .sub{color:var(--ink)}
         <article class="card"><span class="tag">DECISIONS</span><h3>Who approves?</h3><p>A named owner and a recorded decision for each tool: allowed, allowed with conditions or not allowed.</p></article>
         <article class="card"><span class="tag">INCIDENTS</span><h3>What if it goes wrong?</h3><p>Who to tell, what to record and how the tool gets shut off.</p></article>
       </div>
-      <p class="note">Law firms owe confidentiality duties, and ABA Formal Opinion 512 addresses how lawyers use generative AI. Jennings consulting documents how your tools handle client information so your firm can make that call.</p>
+      <p class="note">If your business has its own confidentiality or privacy duties, Jennings Consulting documents how your AI tools handle that information so you and your attorney can make the call.</p>
     </div>
   </section>
 
@@ -164,7 +167,7 @@ body.reading-mode .band .sub{color:var(--ink)}
         <a class="btn btn-primary" href="tel:3046998806">Call (304) 699-8806</a>
         <a class="btn" href="mailto:JenningsConsulting@protonmail.com">Send an email</a>
       </div>
-      <p class="note">Jennings consulting provides technical governance consulting and documentation. This is not legal advice, an audit or a compliance certification. Your attorney or auditor makes those determinations.</p>
+      <p class="note">Jennings Consulting provides technical governance consulting and documentation. This is not legal advice, an audit or a compliance certification. Your attorney or auditor makes those determinations.</p>
     </div>
   </section>
 </main>
@@ -177,21 +180,18 @@ body.reading-mode .band .sub{color:var(--ink)}
 </footer>
 
 <script>
+// Fades in what starts below the screen. Without this script everything simply shows.
 (function(){
-  var button=document.getElementById('readToggle');
-  if(!button) return;
-  try{
-    if(localStorage.getItem('jaysee-reading')==='on'){
-      document.body.classList.add('reading-mode');
-      button.setAttribute('aria-pressed','true');
-      button.textContent='Standard view';
-    }
-  }catch(e){}
-  button.addEventListener('click',function(){
-    var enabled=document.body.classList.toggle('reading-mode');
-    button.setAttribute('aria-pressed',enabled?'true':'false');
-    button.textContent=enabled?'Standard view':'Easier to read';
-    try{localStorage.setItem('jaysee-reading',enabled?'on':'off')}catch(e){}
+  if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  var seen=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting||e.boundingClientRect.top<0){e.target.classList.add('in');seen.unobserve(e.target)}
+    });
+  },{rootMargin:'0px 0px -8% 0px'});
+  document.querySelectorAll('main .wrap > *').forEach(function(el){
+    if(el.getBoundingClientRect().top<innerHeight) return;
+    el.classList.add('reveal');
+    seen.observe(el);
   });
 })();
 </script>
