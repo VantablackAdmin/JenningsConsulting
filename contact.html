@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Contact | Jennings Consulting</title>
+<meta name="description" content="Contact Jennings Consulting about AI governance. Send a message, call or email." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Libre+Franklin:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#f4f1ea; --cream-2:#fbfaf7; --ink:#1d2025; --muted:#565b64;
+  --violet:#6f51a8; --violet-dark:#4f3d70; --violet-soft:#ede6f7; --line:#1d2025;
+  --serif:'Instrument Serif',Georgia,serif;
+  --sans:'Libre Franklin',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--cream);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--violet);outline-offset:3px}
+.wrap{width:min(100% - 40px,1100px);margin-inline:auto}
+.skip{position:absolute;left:-999px}
+.skip:focus{left:12px;top:12px;background:var(--ink);color:#fff;padding:8px 12px;z-index:9}
+header{border-bottom:2px solid var(--line)}
+.header-row{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.logo{font:1.7rem var(--serif);text-decoration:none}
+.logo span{color:var(--violet)}
+nav{display:flex;align-items:center;gap:22px;font-weight:600;font-size:.9rem}
+nav a{text-decoration:none}
+nav a:hover{color:var(--violet)}
+h1,h2{font-family:var(--serif);font-weight:400;line-height:1.05}
+h1{font-size:clamp(2.8rem,7vw,5rem);max-width:13ch}
+h2{font-size:clamp(2.1rem,4.5vw,3.2rem);margin-bottom:14px}
+h3{font-size:1.15rem;margin-bottom:8px}
+section{padding:72px 0;border-bottom:2px solid var(--line)}
+.kicker{font-weight:700;font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;color:var(--violet);margin-bottom:14px}
+.lede{font-size:1.15rem;max-width:58ch;margin-top:22px}
+.sub{color:var(--muted);max-width:62ch}
+.btn-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 22px;border:2px solid var(--line);border-radius:6px;font-weight:700;text-decoration:none;background:var(--cream-2)}
+.btn:hover{background:var(--violet-soft)}
+.btn-primary{background:var(--violet);border-color:var(--violet);color:#fff}
+.btn-primary:hover{background:var(--violet-dark);border-color:var(--violet-dark)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:32px}
+.card{background:var(--cream-2);border:2px solid var(--line);border-radius:8px;padding:24px;display:flex;flex-direction:column}
+.card p{color:var(--muted)}
+.tag{align-self:flex-start;background:var(--violet-soft);color:var(--violet-dark);font-weight:700;font-size:.75rem;padding:3px 9px;border-radius:4px;margin-bottom:16px}
+.band{background:var(--violet);color:#fff}
+.band .kicker{color:#e6dcf7}
+.band .sub{color:#f1ecfa}
+.steps{list-style:none;counter-reset:s}
+.steps .card{counter-increment:s;color:var(--ink)}
+.steps .card::before{content:counter(s);font:2.4rem var(--serif);color:var(--violet);line-height:1;margin-bottom:12px}
+.note{margin-top:20px;padding:16px 20px;background:var(--violet-soft);border-left:6px solid var(--violet)}
+footer{padding:28px 0 40px;font-size:.88rem;color:var(--muted)}
+.footer-row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+@media(max-width:860px){.grid{grid-template-columns:1fr}}
+@media(max-width:640px){nav a{display:none}section{padding:52px 0}.btn{width:100%}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* graphite */
+:root{--cream:#22252b;--cream-2:#2b2f37;--ink:#eef0f3;--muted:#b4bac4;--violet:#a78be0;--violet-dark:#8a6bc9;--violet-soft:#363143;--line:#454b56}
+h1,h2,.logo,.price,.steps .card::before{font-family:var(--sans)!important;font-weight:700;letter-spacing:-.02em}
+h1{font-size:clamp(2.2rem,4.6vw,3.4rem);max-width:18ch;line-height:1.12}
+h2{font-size:clamp(1.6rem,3vw,2.2rem);line-height:1.2}
+.logo{font-size:1.25rem}
+.price{font-size:2.4rem;color:var(--ink)}
+section{padding:56px 0;border-bottom-width:1px}
+header{border-bottom-width:1px}
+.card,table,.btn{border-width:1px}
+.tag{color:#d9ccf5}
+.btn-primary,.btn-primary:hover{background:#6f51a8;border-color:#6f51a8;color:#fff}
+.band{background:#1a1c21}
+.band .kicker{color:var(--violet)}
+.band .sub{color:var(--muted)}
+.steps .card{color:var(--ink)}
+/* motion */
+html{scroll-padding-top:72px}
+header{position:sticky;top:0;z-index:5;background:var(--cream)}
+nav a,.btn,.card{transition:color .2s,background-color .2s,border-color .2s}
+@media(prefers-reduced-motion:no-preference){
+  @view-transition{navigation:auto}
+  .reveal{opacity:0;transform:translateY(16px)}
+  .reveal.in{opacity:1;transform:none;transition:opacity .6s ease-out,transform .6s ease-out}
+}
+@media print{.reveal{opacity:1;transform:none}}
+/* contact form */
+.contact-form{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:720px;margin-top:32px}
+.contact-form .full{grid-column:1/-1}
+.contact-form label{display:block;font-weight:600;font-size:.9rem;margin-bottom:6px}
+.contact-form input,.contact-form textarea{width:100%;font:inherit;color:var(--ink);background:var(--cream-2);border:1px solid #7b8290;border-radius:6px;padding:11px 13px}
+.contact-form textarea{resize:vertical}
+.contact-form .botcheck{display:none}
+.contact-form .btn{cursor:pointer;font:inherit;font-weight:700}
+.contact-form .btn:disabled{opacity:.6;cursor:default}
+.form-status{min-height:1.6em}
+.form-status.error{color:#ffb4a8}
+@media(max-width:640px){.contact-form{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+
+<header>
+  <div class="wrap header-row">
+    <a href="index.html" class="logo">Jennings<span>Consulting.</span></a>
+    <nav aria-label="Primary navigation">
+      <a href="index.html#services">Services</a>
+      <a href="index.html#how">How it works</a>
+      <a href="licensing.html">Licensing</a>
+      <a href="contact.html" aria-current="page">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section>
+    <div class="wrap">
+      <p class="kicker">Start with a conversation</p>
+      <h1>Tell me how your team uses AI today.</h1>
+      <p class="lede">"We are not sure" is a fine answer. Based in the Mid-Ohio Valley, working in person and remotely.</p>
+      <form class="contact-form" id="contactForm" action="https://api.web3forms.com/submit" method="POST">
+        <input type="hidden" name="access_key" value="0b86cd49-03ba-4f35-82fa-45c2c0707002">
+        <input type="hidden" name="subject" value="New message from the JenningsConsulting site">
+        <input class="botcheck" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div><label for="name">Name</label><input type="text" id="name" name="name" autocomplete="name" required></div>
+        <div><label for="email">Email</label><input type="email" id="email" name="email" autocomplete="email" required></div>
+        <div class="full"><label for="company">Company (optional)</label><input type="text" id="company" name="company" autocomplete="organization"></div>
+        <div class="full"><label for="message">How can I help?</label><textarea id="message" name="message" rows="5" required></textarea></div>
+        <div class="full"><button class="btn btn-primary" type="submit">Send message</button></div>
+        <p class="full form-status" id="formStatus" role="status"></p>
+      </form>
+      <div class="btn-row">
+        <a class="btn" href="tel:3046998806">Call (304) 699-8806</a>
+        <a class="btn" href="mailto:JenningsConsulting@protonmail.com">Send an email</a>
+      </div>
+      <p class="note">Jennings Consulting provides technical governance consulting and documentation. This is not legal advice, an audit or a compliance certification. Your attorney or auditor makes those determinations.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap footer-row">
+    <span>JenningsConsulting. · Vienna, WV</span>
+    <span><a href="licensing.html">Shadow AI licensing</a> · © 2026</span>
+  </div>
+</footer>
+
+<script>
+// Fades in what starts below the screen. Without this script everything simply shows.
+(function(){
+  if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  var seen=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting||e.boundingClientRect.top<0){e.target.classList.add('in');seen.unobserve(e.target)}
+    });
+  },{rootMargin:'0px 0px -8% 0px'});
+  document.querySelectorAll('main .wrap > *').forEach(function(el){
+    if(el.getBoundingClientRect().top<innerHeight) return;
+    el.classList.add('reveal');
+    seen.observe(el);
+  });
+})();
+</script>
+<script>
+// Sends the contact form through Web3Forms without leaving the page.
+(function(){
+  var form=document.getElementById('contactForm'),status=document.getElementById('formStatus');
+  var button=form.querySelector('button');
+  form.addEventListener('submit',async function(e){
+    e.preventDefault();
+    button.disabled=true; button.textContent='Sending...';
+    status.textContent=''; status.classList.remove('error');
+    try{
+      var reply=await fetch(form.action,{method:'POST',headers:{Accept:'application/json'},body:new FormData(form)});
+      if(!reply.ok) throw new Error();
+      form.reset();
+      status.textContent="Message sent. I'll get back to you soon.";
+    }catch(err){
+      status.textContent='That did not send. Please try again, or call or email me directly.';
+      status.classList.add('error');
+    }
+    button.disabled=false; button.textContent='Send message';
+  });
+})();
+</script>
+</body>
+</html>
